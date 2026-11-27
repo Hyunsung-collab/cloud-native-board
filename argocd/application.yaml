@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloud-native-board
+  namespace: myargocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Hyunsung-collab/cloud-native-board.git
+    targetRevision: main
+    path: k8s
+    directory:
+      include: app.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudboard
