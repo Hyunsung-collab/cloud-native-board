@@ -1,0 +1,8 @@
+body { margin: 0; color: #172033; background: #f4f6fa; font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 720px; margin: 32px auto; padding: 0 16px; }
+fieldset, article { margin: 0 0 16px; padding: 16px; background: white; border: 1px solid #dce2eb; border-radius: 8px; }
+label { display: block; margin-bottom: 12px; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+button { margin-right: 8px; padding: 6px 12px; font: inherit; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+[role="alert"] { color: #a52828; }

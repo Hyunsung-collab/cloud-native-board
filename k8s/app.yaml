@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: cloudboard
+spec:
+  selector:
+    app: cloudboard-backend
+  ports:
+    - name: http
+      port: 5001
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: cloudboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudboard-backend
+  template:
+    metadata:
+      labels:
+        app: cloudboard-backend
+    spec:
+      imagePullSecrets:
+        - name: hub-pull
+      containers:
+        - name: backend
+          image: docker.io/kimhyunsung123/cloud-native-board:backend-v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5001
+          env:
+            - name: POSTGRES_HOST
+              value: db
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_USER
+              value: board_app
+            - name: POSTGRES_DB
+              value: cloudboard
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: board-db
+                  key: POSTGRES_PASSWORD
+          readinessProbe:
+            tcpSocket:
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: cloudboard
+spec:
+  selector:
+    app: cloudboard-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: cloudboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudboard-frontend
+  template:
+    metadata:
+      labels:
+        app: cloudboard-frontend
+    spec:
+      imagePullSecrets:
+        - name: hub-pull
+      containers:
+        - name: frontend
+          image: docker.io/kimhyunsung123/cloud-native-board:frontend-v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
