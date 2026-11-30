@@ -83,7 +83,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>개발 실습 기록 게시판·자동 배포</h1>
+      <h1>개발 실습 기록 게시판·자동 배포·시연용</h1>
       <form onSubmit={savePost}>
         <fieldset disabled={loading || saving}>
           <legend>{draft.id === null ? '게시글 작성' : '게시글 수정'}</legend>
