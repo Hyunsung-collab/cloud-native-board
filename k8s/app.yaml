@@ -30,7 +30,7 @@ spec:
         - name: hub-pull
       containers:
         - name: backend
-          image: docker.io/kimhyunsung123/cloud-native-board:backend-ff3fa7c4501ead15254820c4dbc4e20ffc7bcd40
+          image: docker.io/kimhyunsung123/cloud-native-board:backend-7331db235ca53f08b728cb6b543d9f326b422f08
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -85,7 +85,7 @@ spec:
         - name: hub-pull
       containers:
         - name: frontend
-          image: docker.io/kimhyunsung123/cloud-native-board:frontend-ff3fa7c4501ead15254820c4dbc4e20ffc7bcd40
+          image: docker.io/kimhyunsung123/cloud-native-board:frontend-7331db235ca53f08b728cb6b543d9f326b422f08
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
